@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctorcel - Programa de Referidos</title>
+<meta name="description" content="Traé a tus amigos a Doctorcel y los dos se llevan 10% de descuento. Servicio técnico en Concordia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#2a7ab9;
+    --azul-oscuro:#1d5c8f;
+    --azul-claro:#e8f3fb;
+    --verde:#25d366;
+    --texto:#1c2b36;
+    --gris:#5b6b77;
+    --borde:#d6e6f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Fredoka',system-ui,sans-serif;background:#fff;color:var(--texto);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+
+  header{text-align:center;padding:28px 0 8px}
+  .logo{width:170px;height:auto;display:block;margin:0 auto}
+  .logo-fallback{display:none;font-weight:700;font-size:44px;letter-spacing:1px;color:var(--azul);text-transform:uppercase}
+  .tagline{color:var(--gris);font-size:15px;margin-top:6px}
+
+  .hero{background:var(--azul);color:#fff;border-radius:24px;padding:26px 22px;margin:18px 0;text-align:center}
+  .hero h1{font-size:26px;line-height:1.2;font-weight:600}
+  .hero p{margin-top:8px;opacity:.95;font-size:16px}
+  .pill{display:inline-block;background:#fff;color:var(--azul-oscuro);font-weight:700;border-radius:999px;padding:6px 16px;margin-top:14px;font-size:17px}
+
+  .botones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 22px}
+  .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:none;cursor:pointer;
+       font-family:inherit;font-size:16px;font-weight:600;border-radius:20px;padding:18px 10px;background:var(--azul-claro);color:var(--azul-oscuro);
+       border:2px solid var(--borde);transition:transform .12s}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:28px;height:28px}
+  .btn.principal{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .btn.wa{background:var(--verde);color:#fff;border-color:var(--verde)}
+
+  section.card{border:2px solid var(--borde);border-radius:22px;padding:20px;margin-bottom:18px}
+  h2{font-size:20px;color:var(--azul-oscuro);font-weight:600;margin-bottom:10px}
+  label{font-size:14px;color:var(--gris);display:block;margin-bottom:6px}
+  input[type=tel]{width:100%;font-family:inherit;font-size:18px;padding:13px 14px;border:2px solid var(--borde);border-radius:14px;outline:none}
+  input[type=tel]:focus{border-color:var(--azul)}
+  .btn-full{width:100%;margin-top:12px;padding:14px;flex-direction:row;font-size:17px}
+
+  #resultado{margin-top:16px;display:none}
+  .codigo-box{background:var(--azul-claro);border:2px dashed var(--azul);border-radius:18px;padding:18px;text-align:center}
+  .codigo-box small{color:var(--gris);font-size:14px}
+  .codigo{font-size:34px;font-weight:700;letter-spacing:3px;color:var(--azul-oscuro);margin:2px 0 6px}
+  .datos{display:flex;justify-content:space-around;margin-top:12px;font-size:14px;color:var(--gris)}
+  .datos b{display:block;color:var(--texto);font-size:18px}
+  .aviso{background:#fff6e0;border:2px solid #f3d98a;border-radius:14px;padding:12px 14px;font-size:14px;color:#6b5314;margin-top:12px}
+  .error{color:#b3261e;font-size:15px;text-align:center}
+
+  ol{padding-left:0;list-style:none;counter-reset:p}
+  ol li{counter-increment:p;position:relative;padding-left:44px;margin-bottom:12px;font-size:16px}
+  ol li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--azul);color:#fff;
+                display:flex;align-items:center;justify-content:center;font-weight:700}
+  .reglas{list-style:none;padding:0}
+  .reglas li{padding:8px 0;border-bottom:1px solid var(--borde);font-size:16px}
+  .reglas li:last-child{border:none}
+  .reglas b{color:var(--azul-oscuro)}
+
+  footer{text-align:center;color:var(--gris);font-size:14px;padding:10px 0 34px}
+  .flotante{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;
+            box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:10}
+  .flotante svg{width:32px;height:32px;fill:#fff}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="logo.png" alt="Doctorcel" onerror="this.style.display='none';document.getElementById('lf').style.display='block'">
+    <div id="lf" class="logo-fallback">Doctorcel</div>
+    <p class="tagline">Servicio técnico · Concordia</p>
+  </header>
+
+  <div class="hero">
+    <h1>Traé a un amigo y los dos ganan</h1>
+    <p>Cada amigo que llega con tu código te suma descuento a vos, y él también se lleva el suyo.</p>
+    <span class="pill">10% para vos + 10% para tu amigo</span>
+  </div>
+
+  <div class="botones">
+    <a class="btn principal" href="#micodigo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+      Mi código
+    </a>
+    <a class="btn" id="btnTienda" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Tienda
+    </a>
+    <a class="btn wa" id="btnWa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.1 6.5 6.6 2 12 2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.9-9.8 9.9zm5.4-7.4c-.3-.1-1.7-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.1-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2 .8 2.8.9 3.8.7a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
+      WhatsApp
+    </a>
+    <a class="btn" id="btnMapa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Ubicación
+    </a>
+  </div>
+
+  <section class="card" id="micodigo">
+    <h2>Mi código de referido</h2>
+    <label for="tel">Ingresá tu celular (sin 0 ni 15)</label>
+    <input id="tel" type="tel" inputmode="numeric" placeholder="Ej: 3454012008" autocomplete="tel">
+    <button class="btn principal btn-full" id="btnBuscar">Ver mi código</button>
+    <div id="resultado"></div>
+  </section>
+
+  <section class="card">
+    <h2>¿Cómo funciona?</h2>
+    <ol>
+      <li>Conseguí tu código personal acá arriba.</li>
+      <li>Compartilo con tus amigos o familiares.</li>
+      <li>Tu amigo lo presenta cuando trae su equipo a Doctorcel.</li>
+      <li>Los dos reciben su descuento. ¡Así de simple!</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Las reglas, claras</h2>
+    <ul class="reglas">
+      <li><b>10%</b> de descuento por cada amigo que traés.</li>
+      <li>Los descuentos se <b>suman hasta un 20%</b> por reparación. Lo que sobra queda guardado.</li>
+      <li>Duran <b>30 días</b> desde que se generan.</li>
+      <li>Sirven para <b>reparaciones, accesorios y servicios</b>, como la limpieza del equipo.</li>
+      <li><b>Sin límite</b> de amigos que podés traer.</li>
+    </ul>
+  </section>
+
+  <footer>© Doctorcel · Concordia, Entre Ríos</footer>
+</div>
+
+<a class="flotante" id="flotanteWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.1 6.5 6.6 2 12 2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.9-9.8 9.9z"/></svg>
+</a>
+
+<script>
+/* ============ CONFIGURACIÓN: lo único que tenés que tocar ============ */
+const CONFIG = {
+  // WhatsApp de Doctorcel (54 9 + característica 345 + número, sin 0 ni 15)
+  whatsapp: "5493454012008",
+
+  // Link de tu tienda o catálogo (ej: Instagram, Tiendanube, Mercado Libre). Vacío = abre WhatsApp.
+  tienda: "",
+
+  // Link de Google Maps de tu local (Maps > Compartir > Copiar enlace). Vacío = busca Doctorcel en Concordia.
+  mapa: "https://maps.app.goo.gl/BsGs782wkD4A2RP87",
+
+  // Link CSV de tu Google Sheet publicado (Archivo > Compartir > Publicar en la web > CSV).
+  // Columnas, en este orden: nombre, telefono, codigo, descuento, vencimiento
+  // Vacío = modo demo con clientes de ejemplo.
+  planillaCSV: ""
+};
+
+/* Clientes de ejemplo para el modo demo */
+const DEMO = [
+  {nombre:"Cliente Demo", telefono:"3454000000", codigo:"DOC-1234", descuento:"20", vencimiento:"2026-12-31"}
+];
+/* ====================================================================== */
+
+const wa = (texto) => "https://wa.me/" + CONFIG.whatsapp + (texto ? "?text=" + encodeURIComponent(texto) : "");
+
+// Botones fijos
+document.getElementById("btnWa").href = wa("Hola Doctorcel, quería hacer una consulta.");
+document.getElementById("flotanteWa").href = wa("Hola Doctorcel, quería hacer una consulta.");
+document.getElementById("btnTienda").href = CONFIG.tienda || wa("Hola Doctorcel, quería ver los accesorios disponibles.");
+document.getElementById("btnMapa").href = CONFIG.mapa || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Doctorcel Concordia Entre Ríos");
+
+// CSV simple (soporta comillas)
+function parseCSV(texto){
+  const filas = []; let fila = [], campo = "", comillas = false;
+  for (let i = 0; i < texto.length; i++){
+    const c = texto[i];
+    if (comillas){
+      if (c === '"' && texto[i+1] === '"'){ campo += '"'; i++; }
+      else if (c === '"'){ comillas = false; }
+      else campo += c;
+    } else {
+      if (c === '"') comillas = true;
+      else if (c === ","){ fila.push(campo); campo = ""; }
+      else if (c === "\n"){ fila.push(campo); filas.push(fila); fila = []; campo = ""; }
+      else if (c !== "\r") campo += c;
+    }
+  }
+  if (campo || fila.length){ fila.push(campo); filas.push(fila); }
+  return filas;
+}
+
+async function cargarClientes(){
+  if (!CONFIG.planillaCSV) return DEMO;
+  const r = await fetch(CONFIG.planillaCSV, {cache:"no-store"});
+  if (!r.ok) throw new Error("No se pudo leer la planilla");
+  const filas = parseCSV(await r.text());
+  filas.shift(); // encabezados
+  return filas.filter(f => f.length >= 3).map(f => ({
+    nombre:(f[0]||"").trim(), telefono:(f[1]||"").trim(), codigo:(f[2]||"").trim(),
+    descuento:(f[3]||"0").trim(), vencimiento:(f[4]||"").trim()
+  }));
+}
+
+const soloNumeros = s => (s || "").replace(/\D/g, "");
+const ultimos8 = s => soloNumeros(s).slice(-8);
+
+function formatearFecha(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? m[3] + "/" + m[2] + "/" + m[1] : iso;
+}
+
+const box = document.getElementById("resultado");
+
+async function buscar(){
+  const tel = document.getElementById("tel").value;
+  box.style.display = "block";
+  if (ultimos8(tel).length < 8){
+    box.innerHTML = '<p class="error">Ingresá tu número completo, con característica.</p>';
+    return;
+  }
+  box.innerHTML = '<p class="error" style="color:var(--gris)">Buscando…</p>';
+  try{
+    const clientes = await cargarClientes();
+    const c = clientes.find(x => ultimos8(x.telefono) === ultimos8(tel));
+    if (!c){
+      box.innerHTML = '<p class="error">No encontramos ese número. Escribinos por WhatsApp y te damos tu código.</p>';
+      return;
+    }
+    const nombre = c.nombre ? c.nombre.split(" ")[0] : "";
+    const desc = Math.min(parseInt(c.descuento) || 0, 20);
+    const mensaje = "¡Hola! Te paso mi código de Doctorcel: " + c.codigo +
+      ". Si lo presentás cuando llevás tu equipo, tenés 10% de descuento y yo también. 😉";
+    box.innerHTML =
+      '<div class="codigo-box">' +
+        '<small>' + (nombre ? "Hola " + nombre + ", tu código es" : "Tu código es") + '</small>' +
+        '<div class="codigo">' + c.codigo + '</div>' +
+        '<div class="datos">' +
+          '<span><b>' + desc + '%</b>disponible</span>' +
+          '<span><b>' + (c.vencimiento ? formatearFecha(c.vencimiento) : "—") + '</b>vence</span>' +
+        '</div>' +
+      '</div>' +
+      '<a class="btn wa btn-full" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(mensaje) + '">Compartir por WhatsApp</a>' +
+      (CONFIG.planillaCSV ? "" : '<div class="aviso">Modo demo: conectá tu planilla de Google Sheets para ver los códigos reales.</div>');
+  }catch(e){
+    box.innerHTML = '<p class="error">No pudimos consultar tu código ahora. Probá de nuevo en un rato o escribinos por WhatsApp.</p>';
+  }
+}
+
+document.getElementById("btnBuscar").addEventListener("click", buscar);
+document.getElementById("tel").addEventListener("keydown", e => { if (e.key === "Enter") buscar(); });
+</script>
+</body>
+</html>
